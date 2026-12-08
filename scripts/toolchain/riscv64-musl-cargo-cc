@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+
+args=()
+
+while (($#)); do
+
+    case "$1" in
+
+        --target=riscv64-unknown-linux-musl|\
+        --target=riscv64gc-unknown-linux-musl|\
+        --target=riscv64-linux-musl|\
+        -march=rv64gc|\
+        -mabi=lp64d)
+            shift
+            ;;
+
+        -target|--target)
+            if (($# < 2)); then
+                echo "Missing compiler target argument" >&2
+                exit 2
+            fi
+
+            case "$2" in
+                riscv64-unknown-linux-musl|\
+                riscv64gc-unknown-linux-musl|\
+                riscv64-linux-musl)
+                    shift 2
+                    ;;
+                *)
+                    args+=("$1" "$2")
+                    shift 2
+                    ;;
+            esac
+            ;;
+
+        *)
+            args+=("$1")
+            shift
+            ;;
+
+    esac
+
+done
+
+exec "$SCRIPT_DIR/riscv64-linux-musl-gcc" "${args[@]}"

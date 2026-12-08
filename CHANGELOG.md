@@ -2,6 +2,11 @@
 
 All notable changes to NetWatch will be documented in this file.
 
+## [Unreleased]
+
+### Added
+- Linux RISC-V64 static musl builds, release tarballs, cargo-binstall support and QEMU smoke tests.
+
 ## [1.0.2] - 2026-12-06
 
 1.0.1 was tagged but never published: the release stopped at its SBOM check, because

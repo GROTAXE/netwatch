@@ -310,6 +310,14 @@ bin-dir = "netwatch-linux-aarch64"
 pkg-url = "{ repo }/releases/download/v{ version }/netwatch-linux-aarch64.tar.gz"
 bin-dir = "netwatch-linux-aarch64"
 
+[package.metadata.binstall.overrides.riscv64gc-unknown-linux-musl]
+pkg-url = "{ repo }/releases/download/v{ version }/netwatch-linux-riscv64.tar.gz"
+bin-dir = "netwatch-linux-riscv64"
+
+[package.metadata.binstall.overrides.riscv64gc-unknown-linux-gnu]
+pkg-url = "{ repo }/releases/download/v{ version }/netwatch-linux-riscv64.tar.gz"
+bin-dir = "netwatch-linux-riscv64"
+
 [package.metadata.binstall.overrides.x86_64-apple-darwin]
 pkg-url = "{ repo }/releases/download/v{ version }/netwatch-macos-x86_64.tar.gz"
 bin-dir = "netwatch-macos-x86_64"

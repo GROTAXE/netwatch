@@ -1,0 +1,7 @@
+#!/bin/sh
+
+set -eu
+
+exec "${NETWATCH_ZIG:-zig}" cc \
+    -target riscv64-linux-musl \
+    -mcpu=baseline_rv64 "$@"

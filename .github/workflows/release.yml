@@ -413,8 +413,47 @@ jobs:
           name: netwatch-freebsd-x86_64
           path: netwatch-freebsd-x86_64.tar.gz
 
+
+  # RISC-V64 uses a dedicated Zig toolchain and ships a static tarball.
+  # Older release tags do not contain this build script.
+  build-riscv64:
+    needs: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ env.RELEASE_TAG }}
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+        if: hashFiles('scripts/build-linux-riscv64.sh') != ''
+        with:
+          toolchain: stable
+          targets: riscv64gc-unknown-linux-musl
+      - name: Install build dependencies
+        if: hashFiles('scripts/build-linux-riscv64.sh') != ''
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config flex bison qemu-user xz-utils binutils file
+      - name: Install cargo-auditable
+        if: hashFiles('scripts/build-linux-riscv64.sh') != ''
+        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
+        with:
+          tool: cargo-auditable@0.7.7
+      - name: Build and smoke-test RISC-V64
+        if: hashFiles('scripts/build-linux-riscv64.sh') != ''
+        run: scripts/build-linux-riscv64.sh
+      - name: Upload artifact
+        if: hashFiles('scripts/build-linux-riscv64.sh') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: netwatch-linux-riscv64
+          path: netwatch-linux-riscv64.tar.gz
+          if-no-files-found: error
+
+
   release:
-    needs: [build, build-freebsd]
+    needs: [build, build-freebsd, build-riscv64]
     runs-on: ubuntu-latest
     permissions:
       contents: write
